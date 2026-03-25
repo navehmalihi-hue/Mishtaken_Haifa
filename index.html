@@ -1,0 +1,1001 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Our New Home · Haifa Southern Entrances</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0e1c2f;
+    --navy-mid: #162540;
+    --gold: #c9a84c;
+    --gold-light: #e8c97a;
+    --cream: #f5f0e8;
+    --cream-dark: #ede6d6;
+    --text: #1a1a2e;
+    --text-muted: #6b7280;
+    --white: #ffffff;
+    --teal: #2a7f7f;
+    --teal-light: #3aa3a3;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--text);
+    overflow-x: hidden;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    background: var(--navy);
+    color: var(--white);
+    min-height: 100vh;
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: 
+      radial-gradient(ellipse 60% 50% at 80% 30%, rgba(201,168,76,0.12) 0%, transparent 60%),
+      radial-gradient(ellipse 40% 60% at 10% 80%, rgba(42,127,127,0.1) 0%, transparent 50%);
+    pointer-events: none;
+  }
+
+  .hero-grid {
+    position: absolute;
+    inset: 0;
+    background-image: 
+      linear-gradient(rgba(201,168,76,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(201,168,76,0.04) 1px, transparent 1px);
+    background-size: 60px 60px;
+  }
+
+  nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 2rem 4rem;
+    position: relative;
+    z-index: 10;
+  }
+
+  .nav-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.3rem;
+    font-weight: 500;
+    color: var(--gold);
+    letter-spacing: 0.05em;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 2.5rem;
+    list-style: none;
+  }
+
+  .nav-links a {
+    color: rgba(255,255,255,0.7);
+    text-decoration: none;
+    font-size: 0.85rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--gold); }
+
+  .hero-content {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 0 4rem;
+    position: relative;
+    z-index: 10;
+  }
+
+  .hero-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    background: rgba(201,168,76,0.15);
+    border: 1px solid rgba(201,168,76,0.3);
+    color: var(--gold-light);
+    padding: 0.4rem 1rem;
+    border-radius: 2px;
+    font-size: 0.75rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-bottom: 2rem;
+    animation: fadeUp 0.8s ease both;
+  }
+
+  .hero-tag::before {
+    content: '';
+    width: 6px; height: 6px;
+    background: var(--gold);
+    border-radius: 50%;
+  }
+
+  .hero-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(3.5rem, 7vw, 6.5rem);
+    font-weight: 300;
+    line-height: 1.05;
+    margin-bottom: 1.5rem;
+    animation: fadeUp 0.8s 0.1s ease both;
+  }
+
+  .hero-title em {
+    font-style: italic;
+    color: var(--gold);
+  }
+
+  .hero-subtitle {
+    font-size: 1.1rem;
+    color: rgba(255,255,255,0.6);
+    max-width: 480px;
+    line-height: 1.7;
+    margin-bottom: 3rem;
+    animation: fadeUp 0.8s 0.2s ease both;
+  }
+
+  .hero-stats {
+    display: flex;
+    gap: 3rem;
+    animation: fadeUp 0.8s 0.3s ease both;
+  }
+
+  .stat {
+    border-left: 2px solid var(--gold);
+    padding-left: 1.2rem;
+  }
+
+  .stat-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2rem;
+    font-weight: 600;
+    color: var(--white);
+    line-height: 1;
+  }
+
+  .stat-label {
+    font-size: 0.75rem;
+    color: rgba(255,255,255,0.5);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-top: 0.25rem;
+  }
+
+  .hero-bottom {
+    padding: 2rem 4rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 1px solid rgba(255,255,255,0.08);
+    position: relative;
+    z-index: 10;
+    animation: fadeUp 0.8s 0.4s ease both;
+  }
+
+  .hero-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    background: var(--gold);
+    color: var(--navy);
+    padding: 0.9rem 2rem;
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 0.9rem;
+    letter-spacing: 0.05em;
+    transition: background 0.2s, transform 0.2s;
+  }
+
+  .hero-cta:hover { background: var(--gold-light); transform: translateY(-1px); }
+
+  .hero-queue {
+    color: rgba(255,255,255,0.5);
+    font-size: 0.85rem;
+    text-align: right;
+  }
+
+  .hero-queue strong { color: var(--gold); font-size: 1.4rem; display: block; font-family: 'Cormorant Garamond', serif; }
+
+  /* ── SECTIONS ── */
+  section { padding: 6rem 4rem; }
+
+  .section-label {
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--teal);
+    margin-bottom: 0.75rem;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .section-label::after {
+    content: '';
+    height: 1px;
+    width: 40px;
+    background: var(--teal);
+  }
+
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 400;
+    line-height: 1.2;
+    margin-bottom: 1rem;
+  }
+
+  .section-desc {
+    color: var(--text-muted);
+    line-height: 1.8;
+    max-width: 540px;
+    margin-bottom: 3rem;
+  }
+
+  /* ── INVENTORY ── */
+  .inventory { background: var(--white); }
+
+  .inv-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1px;
+    background: var(--cream-dark);
+    border: 1px solid var(--cream-dark);
+    margin-top: 3rem;
+  }
+
+  .inv-card {
+    background: var(--white);
+    padding: 1.8rem;
+    transition: background 0.2s;
+    cursor: default;
+  }
+
+  .inv-card:hover { background: #fafaf8; }
+
+  .inv-type {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.4rem;
+    font-weight: 500;
+    margin-bottom: 0.5rem;
+  }
+
+  .inv-units {
+    display: inline-block;
+    background: var(--cream);
+    padding: 0.2rem 0.7rem;
+    font-size: 0.75rem;
+    color: var(--teal);
+    font-weight: 500;
+    border-radius: 2px;
+    margin-bottom: 1rem;
+  }
+
+  .inv-price {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    line-height: 1.6;
+  }
+
+  .inv-price strong {
+    display: block;
+    color: var(--text);
+    font-size: 1rem;
+  }
+
+  .inv-total {
+    background: var(--navy);
+    color: var(--white);
+    padding: 1.8rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    grid-column: 1 / -1;
+  }
+
+  .inv-total-label { font-size: 0.85rem; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(255,255,255,0.6); }
+  .inv-total-num { font-family: 'Cormorant Garamond', serif; font-size: 2.5rem; color: var(--gold); }
+
+  /* ── PAYMENT SCHEDULE ── */
+  .payments { background: var(--cream); }
+
+  .pay-timeline {
+    position: relative;
+    margin-top: 3rem;
+  }
+
+  .pay-timeline::before {
+    content: '';
+    position: absolute;
+    left: 20px;
+    top: 0; bottom: 0;
+    width: 2px;
+    background: linear-gradient(to bottom, var(--gold), var(--teal));
+  }
+
+  .pay-item {
+    display: flex;
+    gap: 2rem;
+    margin-bottom: 2rem;
+    padding-left: 1rem;
+  }
+
+  .pay-dot {
+    width: 40px; height: 40px;
+    border-radius: 50%;
+    background: var(--white);
+    border: 2px solid var(--gold);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 600;
+    color: var(--gold);
+    font-size: 0.9rem;
+    flex-shrink: 0;
+    position: relative;
+    z-index: 2;
+  }
+
+  .pay-content {
+    background: var(--white);
+    padding: 1.2rem 1.5rem;
+    border-left: 3px solid var(--gold);
+    flex: 1;
+  }
+
+  .pay-percent {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.8rem;
+    font-weight: 600;
+    color: var(--navy);
+    line-height: 1;
+  }
+
+  .pay-when {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    margin-top: 0.25rem;
+  }
+
+  /* ── CALCULATOR ── */
+  .calculator { background: var(--navy); color: var(--white); }
+  .calculator .section-title { color: var(--white); }
+  .calculator .section-desc { color: rgba(255,255,255,0.5); }
+  .calculator .section-label { color: var(--gold); }
+  .calculator .section-label::after { background: var(--gold); }
+
+  .calc-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+    margin-top: 3rem;
+  }
+
+  .calc-inputs { display: flex; flex-direction: column; gap: 1.5rem; }
+
+  .calc-field label {
+    display: block;
+    font-size: 0.75rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.5);
+    margin-bottom: 0.5rem;
+  }
+
+  .calc-field input, .calc-field select {
+    width: 100%;
+    background: rgba(255,255,255,0.07);
+    border: 1px solid rgba(255,255,255,0.15);
+    color: var(--white);
+    padding: 0.9rem 1rem;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 1rem;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+
+  .calc-field input:focus, .calc-field select:focus {
+    border-color: var(--gold);
+  }
+
+  .calc-field select option { background: var(--navy-mid); }
+
+  .calc-note {
+    font-size: 0.78rem;
+    color: rgba(255,255,255,0.35);
+    margin-top: 0.35rem;
+  }
+
+  .calc-results {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(201,168,76,0.2);
+    padding: 2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+
+  .result-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+  }
+
+  .result-item:last-child { border-bottom: none; padding-bottom: 0; }
+
+  .result-label { font-size: 0.82rem; color: rgba(255,255,255,0.5); }
+
+  .result-val {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.6rem;
+    color: var(--white);
+    font-weight: 500;
+  }
+
+  .result-val.highlight { color: var(--gold); font-size: 2rem; }
+  .result-val.teal { color: var(--teal-light); }
+
+  .calc-disclaimer {
+    font-size: 0.72rem;
+    color: rgba(255,255,255,0.25);
+    margin-top: 1rem;
+    line-height: 1.6;
+  }
+
+  /* ── INFRASTRUCTURE ── */
+  .infra { background: var(--white); }
+
+  .infra-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 2rem;
+    margin-top: 3rem;
+  }
+
+  .infra-card {
+    padding: 2rem;
+    border: 1px solid var(--cream-dark);
+    transition: border-color 0.2s, transform 0.2s;
+  }
+
+  .infra-card:hover { border-color: var(--teal); transform: translateY(-2px); }
+
+  .infra-icon {
+    width: 48px; height: 48px;
+    background: var(--cream);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    margin-bottom: 1.2rem;
+  }
+
+  .infra-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.3rem;
+    font-weight: 500;
+    margin-bottom: 0.75rem;
+  }
+
+  .infra-items {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+  }
+
+  .infra-items li {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    display: flex;
+    align-items: flex-start;
+    gap: 0.5rem;
+    line-height: 1.5;
+  }
+
+  .infra-items li::before {
+    content: '→';
+    color: var(--teal);
+    font-size: 0.7rem;
+    margin-top: 0.2rem;
+    flex-shrink: 0;
+  }
+
+  /* ── TIMELINE ── */
+  .timeline-section { background: var(--cream); }
+
+  .road-timeline {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 1.5rem;
+    margin-top: 3rem;
+  }
+
+  .road-item {
+    background: var(--white);
+    padding: 1.5rem;
+    border-top: 3px solid var(--teal);
+    position: relative;
+  }
+
+  .road-date {
+    font-size: 0.7rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--teal);
+    font-weight: 500;
+    margin-bottom: 0.5rem;
+  }
+
+  .road-desc {
+    font-size: 0.88rem;
+    line-height: 1.5;
+    color: var(--text-muted);
+  }
+
+  .road-desc strong { color: var(--text); display: block; margin-bottom: 0.2rem; }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--navy);
+    color: rgba(255,255,255,0.4);
+    text-align: center;
+    padding: 2.5rem 4rem;
+    font-size: 0.8rem;
+    letter-spacing: 0.05em;
+  }
+
+  footer strong { color: var(--gold); }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 768px) {
+    nav, section, .hero-content, .hero-bottom { padding-left: 1.5rem; padding-right: 1.5rem; }
+    .calc-layout { grid-template-columns: 1fr; }
+    .hero-stats { gap: 1.5rem; flex-wrap: wrap; }
+    .nav-links { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-grid"></div>
+  <nav>
+    <div class="nav-logo">Haifa · 2183</div>
+    <ul class="nav-links">
+      <li><a href="#inventory">Apartments</a></li>
+      <li><a href="#payments">Payments</a></li>
+      <li><a href="#calculator">Calculator</a></li>
+      <li><a href="#infrastructure">Neighborhood</a></li>
+      <li><a href="plans.html">Plans</a></li>
+    </ul>
+  </nav>
+
+  <div class="hero-content">
+    <div class="hero-tag">מחיר למשתכן · Price for the Resident</div>
+    <h1 class="hero-title">Our Future<br><em>Home</em> in Haifa</h1>
+    <p class="hero-subtitle">Southern Entrances neighborhood (מבואות דרומיים) — a new residential project in Haifa with 285 apartments, surrounded by parks, schools, and public infrastructure.</p>
+    <div class="hero-stats">
+      <div class="stat">
+        <div class="stat-num">285</div>
+        <div class="stat-label">Total Units</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">10</div>
+        <div class="stat-label">Apartment Types</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">90%</div>
+        <div class="stat-label">Financing Available</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-bottom">
+    <a href="#calculator" class="hero-cta">Calculate my mortgage →</a>
+    <div class="hero-queue">
+      <strong>#93</strong>
+      Our queue number
+    </div>
+  </div>
+</section>
+
+<!-- INVENTORY -->
+<section class="inventory" id="inventory">
+  <div class="section-label">Full Inventory</div>
+  <h2 class="section-title">Available Apartments</h2>
+  <p class="section-desc">All unit types, quantities, and price ranges in the project. As queue #93, most types should still be available when your turn comes.</p>
+
+  <div class="inv-grid">
+    <div class="inv-card">
+      <div class="inv-type">3 Rooms</div>
+      <span class="inv-units">82 units</span>
+      <div class="inv-price"><strong>₪1,082,551 – ₪1,180,168</strong></div>
+    </div>
+    <div class="inv-card">
+      <div class="inv-type">3 Rooms Special</div>
+      <span class="inv-units">1 unit</span>
+      <div class="inv-price"><strong>₪2,065,409</strong></div>
+    </div>
+    <div class="inv-card">
+      <div class="inv-type">3 Rooms + Garden</div>
+      <span class="inv-units">2 units</span>
+      <div class="inv-price"><strong>₪1,204,786 – ₪1,263,349</strong></div>
+    </div>
+    <div class="inv-card">
+      <div class="inv-type">4 Rooms</div>
+      <span class="inv-units">108 units</span>
+      <div class="inv-price"><strong>₪1,530,933 – ₪1,666,967</strong></div>
+    </div>
+    <div class="inv-card">
+      <div class="inv-type">4.5 Rooms + Garden</div>
+      <span class="inv-units">5 units</span>
+      <div class="inv-price"><strong>₪1,940,237 – ₪1,994,831</strong></div>
+    </div>
+    <div class="inv-card">
+      <div class="inv-type">5 Rooms</div>
+      <span class="inv-units">33 units</span>
+      <div class="inv-price"><strong>₪1,835,860 – ₪1,888,624</strong></div>
+    </div>
+    <div class="inv-card">
+      <div class="inv-type">5 Rooms + Garden</div>
+      <span class="inv-units">6 units</span>
+      <div class="inv-price"><strong>₪1,972,322 – ₪2,066,599</strong></div>
+    </div>
+    <div class="inv-card">
+      <div class="inv-type">5 Rooms Duplex</div>
+      <span class="inv-units">8 units</span>
+      <div class="inv-price"><strong>₪2,004,746 – ₪2,098,243</strong></div>
+    </div>
+    <div class="inv-card">
+      <div class="inv-type">6 Rooms</div>
+      <span class="inv-units">35 units</span>
+      <div class="inv-price"><strong>₪2,180,667 – ₪2,215,802</strong></div>
+    </div>
+    <div class="inv-card">
+      <div class="inv-type">6 Rooms + Garden</div>
+      <span class="inv-units">5 units</span>
+      <div class="inv-price"><strong>₪2,221,330 – ₪2,323,646</strong></div>
+    </div>
+    <div class="inv-total">
+      <div>
+        <div class="inv-total-label">Total Project</div>
+      </div>
+      <div class="inv-total-num">285 Apartments</div>
+    </div>
+  </div>
+</section>
+
+<!-- PAYMENT SCHEDULE -->
+<section class="payments" id="payments">
+  <div class="section-label">Payment Plan</div>
+  <h2 class="section-title">Payment Schedule</h2>
+  <p class="section-desc">The project offers a staged payment plan tied to construction milestones. Payments can be advanced per company policy.</p>
+
+  <div class="pay-timeline">
+    <div class="pay-item">
+      <div class="pay-dot">1</div>
+      <div class="pay-content">
+        <div class="pay-percent">7%</div>
+        <div class="pay-when">At contract signing — via contractor's register (פנקס שוברים)</div>
+      </div>
+    </div>
+    <div class="pay-item">
+      <div class="pay-dot">2</div>
+      <div class="pay-content">
+        <div class="pay-percent">13%</div>
+        <div class="pay-when">Within 45 days of contract signing</div>
+      </div>
+    </div>
+    <div class="pay-item">
+      <div class="pay-dot">3</div>
+      <div class="pay-content">
+        <div class="pay-percent">14%</div>
+        <div class="pay-when">Within 6 months of contract signing + index-linked increment</div>
+      </div>
+    </div>
+    <div class="pay-item">
+      <div class="pay-dot">4</div>
+      <div class="pay-content">
+        <div class="pay-percent">14%</div>
+        <div class="pay-when">Within 12 months of contract signing + index-linked increment</div>
+      </div>
+    </div>
+    <div class="pay-item">
+      <div class="pay-dot">5</div>
+      <div class="pay-content">
+        <div class="pay-percent">14%</div>
+        <div class="pay-when">Within 19 months of contract signing + index-linked increment</div>
+      </div>
+    </div>
+    <div class="pay-item">
+      <div class="pay-dot">6</div>
+      <div class="pay-content">
+        <div class="pay-percent">14%</div>
+        <div class="pay-when">Within 26 months of contract signing + index-linked increment</div>
+      </div>
+    </div>
+    <div class="pay-item">
+      <div class="pay-dot">7</div>
+      <div class="pay-content">
+        <div class="pay-percent">14%</div>
+        <div class="pay-when">Within 33 months of contract signing + index-linked increment</div>
+      </div>
+    </div>
+    <div class="pay-item">
+      <div class="pay-dot">8</div>
+      <div class="pay-content">
+        <div class="pay-percent">10%</div>
+        <div class="pay-when">At handover (מסירה) — 14 business days prior + index-linked increment</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CALCULATOR -->
+<section class="calculator" id="calculator">
+  <div class="section-label">Financial Tools</div>
+  <h2 class="section-title">Mortgage Calculator</h2>
+  <p class="section-desc">Estimate your mortgage, down payment, and monthly costs. Assumes up to 90% financing (מחיר למשתכן benefit — max mortgage of 75% of appraised value for properties under ₪2.1M).</p>
+
+  <div class="calc-layout">
+    <div class="calc-inputs">
+      <div class="calc-field">
+        <label>Apartment Price (₪)</label>
+        <input type="number" id="price" value="1600000" min="1000000" max="2500000" step="10000" oninput="calculate()">
+        <div class="calc-note">Enter the purchase price of your chosen apartment</div>
+      </div>
+      <div class="calc-field">
+        <label>Appraised Value (₪) — for mortgage purposes</label>
+        <input type="number" id="appraisal" value="2133000" min="1000000" max="3000000" step="10000" oninput="calculate()">
+        <div class="calc-note">Typically higher than purchase price under מחיר למשתכן</div>
+      </div>
+      <div class="calc-field">
+        <label>Your Equity / Down Payment (₪)</label>
+        <div style="display:flex; align-items:center; gap:0.75rem;">
+          <input type="number" id="equity" value="325000" min="0" max="2000000" step="10000" oninput="calculate()" style="flex:1;">
+          <div id="equity-pct" style="background:rgba(201,168,76,0.15); border:1px solid rgba(201,168,76,0.3); color:var(--gold-light); padding:0.9rem 0.9rem; font-size:0.9rem; white-space:nowrap; min-width:58px; text-align:center;">20.3%</div>
+        </div>
+        <div class="calc-note">Minimum required: 10% of purchase price</div>
+      </div>
+      <div class="calc-field">
+        <label>Mortgage Interest Rate (%)</label>
+        <input type="number" id="rate" value="4.5" min="1" max="10" step="0.1" oninput="calculate()">
+      </div>
+      <div class="calc-field">
+        <label>Loan Term (Years)</label>
+        <select id="term" onchange="calculate()">
+          <option value="20">20 Years</option>
+          <option value="25" selected>25 Years</option>
+          <option value="30">30 Years</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="calc-results">
+      <div class="result-item">
+        <div class="result-label">Purchase Price</div>
+        <div class="result-val" id="res-price">₪1,600,000</div>
+      </div>
+      <div class="result-item">
+        <div class="result-label">Max Mortgage (75% of appraisal)</div>
+        <div class="result-val teal" id="res-maxmort">₪1,599,750</div>
+      </div>
+      <div class="result-item">
+        <div class="result-label">Your Down Payment</div>
+        <div class="result-val" id="res-down">₪325,000</div>
+      </div>
+      <div class="result-item">
+        <div class="result-label">Loan Amount Needed</div>
+        <div class="result-val" id="res-loan">₪1,275,000</div>
+      </div>
+      <div class="result-item">
+        <div class="result-label">Estimated Monthly Payment</div>
+        <div class="result-val highlight" id="res-monthly">₪6,920</div>
+      </div>
+      <div class="result-item">
+        <div class="result-label">Total Repayment</div>
+        <div class="result-val" id="res-total">₪2,076,000</div>
+      </div>
+      <div class="result-item">
+        <div class="result-label">Total Interest Paid</div>
+        <div class="result-val" id="res-interest">₪801,000</div>
+      </div>
+      <p class="calc-disclaimer">* For properties under ₪2.1M: max mortgage = 75% of appraisal value. This calculator is for estimation purposes only. Consult a mortgage advisor for accurate figures.</p>
+    </div>
+  </div>
+</section>
+
+<!-- INFRASTRUCTURE -->
+<section class="infra" id="infrastructure">
+  <div class="section-label">Neighborhood</div>
+  <h2 class="section-title">Southern Entrances — What's Planned</h2>
+  <p class="section-desc">The מבואות דרומיים neighborhood is a master-planned community with extensive public infrastructure built alongside the residential buildings.</p>
+
+  <div class="infra-grid">
+    <div class="infra-card">
+      <div class="infra-icon">🏫</div>
+      <div class="infra-title">Education</div>
+      <ul class="infra-items">
+        <li>54-classroom high school (תיכון) with community wing, sports hall & athletics</li>
+        <li>42-classroom elementary school + 6 special-ed classrooms</li>
+        <li>Two 24-classroom elementary schools</li>
+        <li>12-classroom elementary school</li>
+        <li>Multiple kindergartens (גן ילדים) across the neighborhood</li>
+        <li>Dairy drop-off points (טיפת חלב)</li>
+      </ul>
+    </div>
+    <div class="infra-card">
+      <div class="infra-icon">🏛️</div>
+      <div class="infra-title">Community & Culture</div>
+      <ul class="infra-items">
+        <li>Community centers (מרכז קהילתי) in multiple zones</li>
+        <li>Youth clubs (מועדון נוער)</li>
+        <li>Synagogues (בית כנסת)</li>
+        <li>Day-care centers (מעון יום)</li>
+        <li>Culture center for planned families</li>
+        <li>Sports hall (אולם ספורט)</li>
+      </ul>
+    </div>
+    <div class="infra-card">
+      <div class="infra-icon">🛣️</div>
+      <div class="infra-title">Transport & Roads</div>
+      <ul class="infra-items">
+        <li>Highway 11 western bypass via Hotzot Yisrael — complete Dec 2026</li>
+        <li>Road 40 western (Karmit) — Dec 2026</li>
+        <li>Roads 25, 32, 31 — Dec 2026</li>
+        <li>Road 21 eastern-33 — Mar 2027</li>
+        <li>Road 40 (Shatit, Rami Shevi) — Mar 2027</li>
+        <li>South entrance roads being developed</li>
+      </ul>
+    </div>
+    <div class="infra-card">
+      <div class="infra-icon">🌳</div>
+      <div class="infra-title">Green Spaces</div>
+      <ul class="infra-items">
+        <li>Large central park (Tirat Carmel adjacency)</li>
+        <li>Gardens throughout all residential clusters</li>
+        <li>Sport & recreation areas</li>
+        <li>Landscaped boulevards connecting zones</li>
+      </ul>
+    </div>
+    <div class="infra-card">
+      <div class="infra-icon">🏗️</div>
+      <div class="infra-title">Development Phases</div>
+      <ul class="infra-items">
+        <li>Phase A (מנת שיוק א): In execution — eastern zone (Shatit, Sharbat, Shivri streets)</li>
+        <li>Phase B (מנת שיוק ב): In progress — western zone (Bona Raina, Ya Alon, Eshel HaYarden)</li>
+        <li>Moreshet Freud area: separate eastern development zone</li>
+      </ul>
+    </div>
+    <div class="infra-card">
+      <div class="infra-icon">🚉</div>
+      <div class="infra-title">Regional Connectivity</div>
+      <ul class="infra-items">
+        <li>Hotzot Yisrael rail corridor adjacent (חוצה ישראל)</li>
+        <li>Direct connection to Haifa entry roads</li>
+        <li>DP3/DP4 transit interchange points near project</li>
+        <li>Proximity to Tirat Carmel and coastal road</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ROAD TIMELINE -->
+<section class="timeline-section">
+  <div class="section-label">Road Completion</div>
+  <h2 class="section-title">Infrastructure Timeline</h2>
+  <p class="section-desc">Key road and infrastructure completions planned around the neighborhood, per Haifa Municipality planning documents.</p>
+
+  <div class="road-timeline">
+    <div class="road-item">
+      <div class="road-date">Dec 2026</div>
+      <div class="road-desc"><strong>Highway 11 West</strong>Hotzot Yisrael bypass opens</div>
+    </div>
+    <div class="road-item">
+      <div class="road-date">Dec 2026</div>
+      <div class="road-desc"><strong>Roads 25, 32, 31</strong>Shatit zone access</div>
+    </div>
+    <div class="road-item">
+      <div class="road-date">Dec 2026</div>
+      <div class="road-desc"><strong>Roads 26, 34, 35</strong>Eastern connections</div>
+    </div>
+    <div class="road-item">
+      <div class="road-date">Dec 2026</div>
+      <div class="road-desc"><strong>Road 20 East-42</strong>South entrance route</div>
+    </div>
+    <div class="road-item">
+      <div class="road-date">Mar 2027</div>
+      <div class="road-desc"><strong>Road 40 (Shatit)</strong>Rami Shevi connection</div>
+    </div>
+    <div class="road-item">
+      <div class="road-date">Mar 2027</div>
+      <div class="road-desc"><strong>Road 21 East-33</strong>Cross-neighborhood link</div>
+    </div>
+    <div class="road-item">
+      <div class="road-date">Mar 2027</div>
+      <div class="road-desc"><strong>Road 40 (3-40)</strong>Full Yafe Nof phase A</div>
+    </div>
+    <div class="road-item">
+      <div class="road-date">Jun 2027–2029</div>
+      <div class="road-desc"><strong>Rami Shevi (217–223)</strong>Final phase roads</div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>Created for our family · <strong>Haifa Southern Entrances · מבואות דרומיים</strong> · Queue #93</p>
+  <p style="margin-top: 0.5rem;">All prices and figures are based on official project documents. Not financial advice.</p>
+</footer>
+
+<script>
+function fmt(n) {
+  return '₪' + Math.round(n).toLocaleString('en-IL');
+}
+
+function calculate() {
+  const price = parseFloat(document.getElementById('price').value) || 0;
+  const appraisal = parseFloat(document.getElementById('appraisal').value) || 0;
+  const equity = parseFloat(document.getElementById('equity').value) || 0;
+  const rate = parseFloat(document.getElementById('rate').value) / 100 / 12;
+  const months = parseInt(document.getElementById('term').value) * 12;
+
+  const maxMort = appraisal * 0.75;
+  const loanNeeded = price - equity;
+  const loan = Math.min(loanNeeded, maxMort);
+
+  let monthly = 0;
+  if (rate > 0) {
+    monthly = loan * (rate * Math.pow(1+rate, months)) / (Math.pow(1+rate, months) - 1);
+  } else {
+    monthly = loan / months;
+  }
+
+  const totalRepay = monthly * months;
+  const totalInterest = totalRepay - loan;
+
+  const pct = price > 0 ? (equity / price * 100).toFixed(1) + '%' : '—';
+  document.getElementById('equity-pct').textContent = pct;
+
+  document.getElementById('res-price').textContent = fmt(price);
+  document.getElementById('res-maxmort').textContent = fmt(maxMort);
+  document.getElementById('res-down').textContent = fmt(equity);
+  document.getElementById('res-loan').textContent = fmt(loan);
+  document.getElementById('res-monthly').textContent = fmt(monthly);
+  document.getElementById('res-total').textContent = fmt(totalRepay);
+  document.getElementById('res-interest').textContent = fmt(totalInterest);
+}
+
+calculate();
+</script>
+</body>
+</html>
